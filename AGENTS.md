@@ -13,6 +13,10 @@ You are setting up or maintaining this Herdr layout on one machine. Read Herdr's
 ## First install on a machine
 
 1. **Check the requirements.** Herdr desktop app running (`herdr-app status`), `git`. Note the app version: this layout was built on 0.1.20; on a much newer Herdr, read [UPSTREAM.md](UPSTREAM.md) before installing.
+   Then check the coding agents Herdr will run. Agents only appear in Herdr's Agents list (and in the Images panel) when they report their status with OSC 7501:
+   - `which -a claude` must list the newest install first. A stale system-wide copy (often `/usr/local/bin/claude`) can shadow the current one in `~/.local/bin` and runs instead of it.
+   - `claude --version`: 2.1.337 is confirmed to report its status; 2.1.81 does not. If it's older than 2.1.337, suggest `claude update` (and removing the stale copy) before going on.
+   - To confirm on a running session: `hc get <terminal> --json` shows `"reported": true`.
 2. **Clone the repo** where the person keeps code (ask; default `~/dev/code/my-herdr-layout`).
 3. **Ask the person**, one question at a time, and explain each choice:
    - **Pull requests panel:** GitHub filtered to one organization (which?), GitHub with all their PRs, Bitbucket (workspace, Atlassian email, and how to read the API token: suggest storing it in the Keychain and a `security find-generic-password -s <name> -w` command), or off. For GitHub, check `gh auth status`.
