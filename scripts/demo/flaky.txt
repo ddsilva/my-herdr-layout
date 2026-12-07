@@ -1,0 +1,9 @@
+Fix flaky upload test
+> The upload test fails about once in ten runs on CI. Find out why.
+
+* Bash(npm test -- upload --repeat 20)
+| 2 of 20 runs failed: expected "Uploaded" but saw "Uploading 98%"
+
+- The test asserts before the progress callback settles. I want to switch it to findByText.
+
+? Allow Claude to edit src/upload/__tests__/upload.test.ts?  1. Yes  2. No
