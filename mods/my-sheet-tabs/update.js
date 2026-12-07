@@ -10,7 +10,7 @@ const remember = (value) => { try { localStorage.setItem(NOTIFIED, value); } cat
 
 /** Panels this layout always shows, whatever Herdr's welcome left in workspace.panels (it can be empty). */
 export function extraPanels(view) {
-  return view.layoutConfig?.prs?.provider === "off" ? ["files", "changes", "images"] : ["files", "changes", "images", "prs"];
+  return view.layoutConfig?.prs?.provider === "off" ? ["files", "changes", "images", "preview"] : ["files", "changes", "images", "prs", "preview"];
 }
 
 /** Loads the local config, then checks the repo for a newer theme on the configured interval. */

@@ -396,6 +396,13 @@
                               "bare": true
                             }
                           }
+                        },
+                        {
+                          "id": "preview",
+                          "type": "block",
+                          "content": {
+                            "mod": "my-preview"
+                          }
                         }
                       ],
                       "active": "files"
@@ -461,5 +468,6 @@
     12,
     16
   ],
-  "preview": "mods/sheet-tabs/preview.svg"
+  "preview": "mods/sheet-tabs/preview.svg",
+  "link_handlers": ["my-preview"]
 }
