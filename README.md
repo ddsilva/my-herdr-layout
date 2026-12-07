@@ -2,17 +2,18 @@
 
 My layout and mods for the [Herdr](https://herdr.dev) desktop app, kept in one repo so every machine runs the same setup and picks up changes on its own.
 
-![The layout with made-up data: three agents, the Changes panel and the Images and PRs buttons](https://raw.githubusercontent.com/ddsilva/my-herdr-layout/screenshots/preview.png)
+![The layout with made-up data: three agents, the Preview panel showing a code file with syntax highlighting, and the Images and PRs buttons](https://raw.githubusercontent.com/ddsilva/my-herdr-layout/screenshots/preview.png)
 
 ## What's in it
 
 | Piece | What it does |
 | --- | --- |
-| `my-layout` | Herdr's default layout, with the right panel extended by Images and PRs. |
+| `my-layout` | Herdr's default layout, with the right panel extended by Preview, Images and PRs. |
 | `my-changes` | Herdr's Changes panel with stronger added/removed line colors, a `+`/`−` gutter and syntax highlighting (JS/TS, JSON, CSS, PHP). |
 | `my-images` | Thumbnails of the images pasted into the focused Claude Code session, numbered like `[Image #N]`, with a full-size view and previous/next. |
+| `my-preview` | File preview with syntax highlighting. Lists files the agent mentions; Cmd-click a file path in the terminal to open it here. Based on [herdr-preview](https://github.com/jjeff/herdr-preview). |
 | `my-prs` | Your open pull requests from GitHub (one org or all) or Bitbucket, with CI and review state. |
-| `my-sheet-tabs` | Herdr's tab bar with the Images and PRs buttons and an **Update theme** button when this repo has a newer version. |
+| `my-sheet-tabs` | Herdr's tab bar with the Preview, Images and PRs buttons and an **Update theme** button when this repo has a newer version. |
 
 ## Install on a machine
 
