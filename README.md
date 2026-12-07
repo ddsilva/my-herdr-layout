@@ -41,6 +41,7 @@ Each machine keeps its own settings in `~/.config/herdr-app/my-herdr-layout.loca
 
 - Herdr desktop app (built against 0.1.20).
 - `git`, and `gh` logged in for GitHub pull requests.
+- A Claude Code recent enough to report its status to Herdr (2.1.337 does; 2.1.81 doesn't), and no older copy ahead of it on the `PATH` (`which -a claude`).
 - The Images panel finds a session through the `herdr-mobile-relay.session` label that [herdr-mobile-relay](https://github.com/0cv/herdr-mobile-relay)'s hooks put on Claude Code terminals. Without the relay it shows a hint instead of images.
 
 ## Updating
