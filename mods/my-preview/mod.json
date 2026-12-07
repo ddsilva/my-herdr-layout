@@ -1,6 +1,6 @@
 {
   "place": "none",
   "link_handlers": [
-    { "kind": "file", "pattern": "(?i)\\.(md|markdown|mdx|txt|log|csv|tsv|json|jsonl|ya?ml|toml|xml|ini|conf|png|jpe?g|gif|webp|bmp|svg)$" }
+    { "kind": "file", "pattern": "(?i)\\.(md|markdown|mdx|txt|log|csv|tsv|json|jsonl|ya?ml|toml|xml|ini|conf|png|jpe?g|gif|webp|bmp|svg|jsx?|tsx?|mjs|cjs|mts|cts|py|rb|rs|go|java|kt|[ch]|cpp|hpp|cc|cs|swift|sh|bash|zsh|sql|graphql|gql|html?|css|scss|less|ex|exs|[hl]?eex|vue|svelte|astro|lua|r|php|pl|pm)$" }
   ]
 }

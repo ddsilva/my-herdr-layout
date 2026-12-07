@@ -1,4 +1,4 @@
-const EXT = /[\w-]\.(md|markdown|mdx|txt|log|csv|tsv|json|jsonl|ya?ml|toml|xml|ini|conf|png|jpe?g|gif|webp|bmp|svg)$/i;
+const EXT = /[\w-]\.(md|markdown|mdx|txt|log|csv|tsv|json|jsonl|ya?ml|toml|xml|ini|conf|png|jpe?g|gif|webp|bmp|svg|jsx?|tsx?|mjs|cjs|mts|cts|py|rb|rs|go|java|kt|[ch]|cpp|hpp|cc|cs|swift|sh|bash|zsh|sql|graphql|gql|html?|css|scss|less|ex|exs|[hl]?eex|vue|svelte|astro|lua|r|php|pl|pm|dockerfile|makefile|env)$/i;
 
 // Agents hard-wrap long lines, splitting a path across two. Rejoin a path that
 // breaks at a line end when the halves together name a previewable file.

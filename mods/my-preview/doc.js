@@ -39,7 +39,21 @@ export function linkTarget(url, docPath) {
 }
 
 // Files shown as one highlighted block instead of parsed as Markdown, by extension.
-const PLAIN = { txt: "text", log: "text", csv: "text", tsv: "text", json: "json", jsonl: "json", yaml: "yaml", yml: "yaml", toml: "toml", xml: "xml", ini: "ini", conf: "ini" };
+const PLAIN = {
+  txt: "text", log: "text", csv: "text", tsv: "text",
+  json: "json", jsonl: "json", yaml: "yaml", yml: "yaml", toml: "toml", xml: "xml", ini: "ini", conf: "ini",
+  js: "javascript", jsx: "javascript", mjs: "javascript", cjs: "javascript",
+  ts: "typescript", tsx: "typescript", mts: "typescript", cts: "typescript",
+  py: "python", rb: "ruby", rs: "rust", go: "go", java: "java", kt: "kotlin",
+  c: "c", h: "c", cpp: "cpp", hpp: "cpp", cc: "cpp",
+  cs: "csharp", swift: "swift", sh: "bash", bash: "bash", zsh: "bash",
+  sql: "sql", graphql: "graphql", gql: "graphql",
+  html: "html", htm: "html", css: "css", scss: "scss", less: "less",
+  ex: "elixir", exs: "elixir", eex: "elixir", heex: "elixir", leex: "elixir",
+  vue: "html", svelte: "html", astro: "html",
+  lua: "lua", r: "r", php: "php", pl: "perl", pm: "perl",
+  dockerfile: "dockerfile", makefile: "makefile", env: "text",
+};
 export const plainLanguage = (path) => PLAIN[/\.(\w+)$/.exec(path)?.[1].toLowerCase()] ?? null;
 const PLAIN_LINES = 2000;
 // Only the end of a long file: a log grows at the bottom.
@@ -75,6 +89,18 @@ export class MarkdownDoc {
   get dirty() { return this.text !== null && this.text !== this.saved; }
   get editing() { return this.active !== null || Boolean(this.source); }
 
+  buildViewer() {
+    this.viewer?.release();
+    this.viewerText = this.text;
+    const t = theme();
+    this.viewer = EditorState.new({
+      language: this.lang, value: this.text, readonly: true,
+      soft_wrap: true, line_numbers: true, folding: true,
+      font_family: settings().font_family, font_size: 12.5,
+      syntax: { keyword: t.ansi5, string: t.ansi2, comment: t.dim, function: t.ansi4, type: t.ansi3, number: t.ansi1, constant: t.ansi6, punctuation: t.dim },
+    });
+  }
+
   load(cx) {
     const path = this.path;
     cx.spawn(async (cx) => {
@@ -89,6 +115,7 @@ export class MarkdownDoc {
         if (this.dirty) { this.conflict = true; this.disk = text; return; }
         this.saved = text; this.big = text.length > MAX_TEXT || (Boolean(this.lang) && text.split("\n").length > PLAIN_LINES);
         this.setText(text);
+        if (this.lang && this.text !== null) this.buildViewer();
       } catch (e) { this.error = `Cannot read this file: ${e?.message ?? e}`; }
       finally { cx.notify(); }
     });
@@ -100,6 +127,7 @@ export class MarkdownDoc {
     this.text = text;
     this.blocks = this.parse(text);
     this.source?.set_value(text);
+    if (this.viewer) { this.viewer.release(); this.viewer = null; }
   }
 
   // ---- Editing one block -----------------------------------------------------
@@ -297,13 +325,20 @@ export class MarkdownDoc {
       .child(div().flex_1().min_w(0).text_size(12).text_color(t.blocked).child("The file changed on disk while you edited it."))
       .child(this.pill(`${id}-mine`, "Keep mine", t, (cx) => this.keepMine(cx), true))
       .child(this.pill(`${id}-theirs`, "Take the file's", t, (cx) => this.takeTheirs(cx))) : null;
-    const main = this.source
-      ? div().flex_1().min_h(0).px(6).py(4).child(Editor.new(this.source).size_full())
-      : div().id(`${id}-scroll`).flex_1().min_h(0).overflow_y_scrollbar()
+    let main;
+    if (this.source) {
+      main = div().flex_1().min_h(0).px(6).py(4).child(Editor.new(this.source).size_full());
+    } else if (this.lang && !this.source) {
+      main = this.viewer
+        ? div().flex_1().min_h(0).px(2).py(4).child(Editor.new(this.viewer).size_full())
+        : div().p(16).text_color(t.dim).child("Loading…");
+    } else {
+      main = div().id(`${id}-scroll`).flex_1().min_h(0).overflow_y_scrollbar()
         .child(v_flex().w_full().max_w(760).px(16).pt(14).pb(8).gap(10)
           .children(this.blocks.map((b, i) => this.block(b, i, t, id)).filter(Boolean)))
         .when(this.canEdit, (el) => el.child(div().id(`${id}-append`).h(120).w_full()
           .on_mouse_down("left", (e, cx) => { if (e.click_count === 2) this.append(cx); })));
+    }
     return v_flex().flex_1().min_h(0).when(Boolean(conflict), (el) => el.child(conflict)).child(main);
   }
 
@@ -358,7 +393,7 @@ export class MarkdownDoc {
         .child(this.pill(`${id}-done`, "Done", t, (cx) => { this.close(); cx.notify(); })));
   }
 
-  release() { this.close(); this.source?.release(); this.source = null; }
+  release() { this.close(); this.source?.release(); this.source = null; this.viewer?.release(); this.viewer = null; }
 }
 
 export const tildePath = (dir, on) => {
