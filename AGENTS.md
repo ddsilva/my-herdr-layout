@@ -8,7 +8,7 @@ You are setting up or maintaining this Herdr layout on one machine. Read Herdr's
 - **Nothing machine-specific goes in the repo.** Organizations, workspaces, emails, hostnames, home paths and tokens live in `~/.config/herdr-app/my-herdr-layout.local.json`.
 - **Never edit Herdr's shipped mods or layouts** (`changes`, `sheet-tabs`, `main`, …). Herdr replaces them on every start. Ours are clones with a `my-` prefix.
 - **Don't run `sync.sh apply --force`** on a machine without showing the person `scripts/sync.sh status` first: it overwrites local edits.
-- Commit and push only when the person asks, following [CONTRIBUTING.md](CONTRIBUTING.md).
+- Commit and push only when the person asks, following [CONTRIBUTING.md](CONTRIBUTING.md). Never push to `main`: changes go through a branch and a pull request.
 
 ## First install on a machine
 

@@ -1,6 +1,6 @@
 # Contributing
 
-For people and coding agents. Every machine that uses this layout pulls `main`, so whatever lands there reaches all of them, possibly without anyone clicking anything. Keep `main` working.
+For people and coding agents. Every machine that uses this layout pulls `main`, so whatever lands there reaches all of them, possibly without anyone clicking anything. Keep `main` working: changes reach it only through pull requests, never a direct push.
 
 ## Workflow
 
@@ -13,7 +13,7 @@ For people and coding agents. Every machine that uses this layout pulls `main`, 
    ```
 3. Look at the result in the Herdr window (or `herdr-app shot`).
 4. Update the docs and the screenshot if needed (below).
-5. Commit and push to `main`.
+5. Commit on a branch (`<type>/<short-name>`, e.g. `feat/bitbucket-ci`), push it and open a pull request to `main`. Merge it once it's checked on a machine.
 
 ## Commit messages
 
@@ -53,7 +53,7 @@ scripts/screenshot.sh /tmp/preview.png   # macOS: starts a throwaway Herdr with 
 scripts/publish-screenshot.sh /tmp/preview.png
 ```
 
-`screenshot.sh` runs a separate Herdr (its own home and core session) filled with a fictional project and agents from `scripts/demo/`, so no real work can end up in a public picture. It opens a window for about 20 seconds and cleans up after itself. Look at the PNG before publishing. `publish-screenshot.sh` commits it to the `screenshots` branch (`docs(screenshot): update preview`) and pushes; `main` never holds images.
+`screenshot.sh` runs a separate Herdr (its own home and core session) filled with a fictional project and agents from `scripts/demo/`, so no real work can end up in a public picture. It opens a window for about 20 seconds and cleans up after itself. Look at the PNG before publishing, and publish only after the pull request is merged: the README shows the branch's image right away. `publish-screenshot.sh` commits it to the `screenshots` branch (`docs(screenshot): update preview`) and pushes; `main` never holds images.
 
 ## Settings and secrets
 
