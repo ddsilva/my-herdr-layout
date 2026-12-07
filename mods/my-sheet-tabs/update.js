@@ -8,9 +8,9 @@ const NOTIFIED = "my-herdr-layout.notified";
 const remembered = () => { try { return localStorage.getItem(NOTIFIED); } catch { return null; } };
 const remember = (value) => { try { localStorage.setItem(NOTIFIED, value); } catch {} };
 
-/** Panels this layout adds to Herdr's Files and Changes. */
+/** Panels this layout always shows, whatever Herdr's welcome left in workspace.panels (it can be empty). */
 export function extraPanels(view) {
-  return view.layoutConfig?.prs?.provider === "off" ? ["images"] : ["images", "prs"];
+  return view.layoutConfig?.prs?.provider === "off" ? ["files", "changes", "images"] : ["files", "changes", "images", "prs"];
 }
 
 /** Loads the local config, then checks the repo for a newer theme on the configured interval. */

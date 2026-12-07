@@ -24,6 +24,6 @@ What this repo copied from Herdr, from which version, and what it changed. Use i
 
 - Imports `extraPanels`, `startThemeUpdates` and `themeUpdateButton` from `./update.js` (ours).
 - `init` calls `startThemeUpdates(this, cx)`.
-- `enabled` is `shared("workspace.panels")` plus `extraPanels(this)` (Images, and PRs unless `prs.provider` is `off`). Herdr's welcome writes `workspace.panels` as `["files","changes"]`, which is why the extra panels are appended rather than defaulted.
+- `enabled` is `shared("workspace.panels")` plus `extraPanels(this)`: Files, Changes, Images, and PRs unless `prs.provider` is `off`. Herdr's welcome writes `workspace.panels`, and it can leave it empty (`[]`), which would hide Files and Changes, so this layout always adds all of its panels instead of relying on it.
 - `panelWidths` and `iconWidths` count the Images (80px) and PRs (60px) buttons.
 - The right side of the tab bar draws `themeUpdateButton(this, t)` before the panel buttons, and two panel buttons after Changes: `images` (`mods/my-images/image.svg`) and `prs` (`mods/my-prs/pr.svg`).
