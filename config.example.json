@@ -1,0 +1,11 @@
+{
+  "repo": "~/dev/code/my-herdr-layout",
+  "sync": {
+    "mode": "notify",
+    "intervalMinutes": 30
+  },
+  "prs": {
+    "provider": "github",
+    "org": null
+  }
+}

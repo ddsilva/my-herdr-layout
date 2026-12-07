@@ -1,0 +1,23 @@
+Checkout redesign
+> Move the checkout summary into its own component and add a coupon field.
+
+- I'll split the summary out of Checkout.tsx and add the coupon input with validation.
+
+* Read(src/components/Checkout.tsx)
+| Read 142 lines
+
+* Write(src/components/OrderSummary.tsx)
+| Wrote 48 lines to src/components/OrderSummary.tsx
+
+* Update(src/components/Checkout.tsx)
+| Updated src/components/Checkout.tsx with 9 additions and 21 removals
+| -  const subtotal = items.reduce((sum, item) => sum + item.price, 0);
+| +  const { subtotal, discount, total } = useOrderTotals(items, coupon);
+| +  <OrderSummary subtotal={subtotal} discount={discount} total={total} />
+
+* Bash(npm test -- checkout)
+| PASS  src/components/__tests__/Checkout.test.tsx (12 tests)
+
+- The summary now lives in OrderSummary, and the coupon field validates codes before applying the discount.
+
+~ Running the full test suite… (1m 12s · ↓ 3.4k tokens)

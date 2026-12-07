@@ -1,0 +1,7 @@
+Release notes 2.4
+> Draft the release notes for 2.4 from the merged pull requests.
+
+* Bash(gh pr list --state merged --search "milestone:2.4")
+| 14 pull requests
+
+- Release notes are in docs/releases/2.4.md: 3 features, 6 fixes and 2 breaking changes, each linked to its pull request.

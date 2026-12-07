@@ -1,0 +1,6 @@
+my-herdr-layout
+Copyright 2026 Daniel Silva
+
+mods/my-changes, mods/my-sheet-tabs and layouts/my-layout.json are modified
+from the mods and layout shipped with the Herdr desktop app (https://herdr.dev),
+licensed under the Apache License 2.0. UPSTREAM.md lists the changes.
