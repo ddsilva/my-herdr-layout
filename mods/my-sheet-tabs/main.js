@@ -186,8 +186,8 @@ export default class Tabs extends View {
     const captionWidth = w?.buttons && compact ? 3 * 20 + 2 * 4 : captions;
     const tabRoom = rowWidth - left - right - restore - captionWidth - 28;
     // Keep room for the active tab before giving any of it to the panels.
-    const panelWidths = (enabled.includes("files") ? 64 : 0) + (enabled.includes("changes") ? 86 : 0) + (enabled.includes("images") ? 80 : 0) + (enabled.includes("prs") ? 60 : 0);
-    const iconWidths = enabled.filter(panel => ["files", "changes", "images", "prs"].includes(panel)).length * 32;
+    const panelWidths = (enabled.includes("files") ? 64 : 0) + (enabled.includes("changes") ? 86 : 0) + (enabled.includes("images") ? 80 : 0) + (enabled.includes("prs") ? 60 : 0) + (enabled.includes("preview") ? 82 : 0);
+    const iconWidths = enabled.filter(panel => ["files", "changes", "images", "prs", "preview"].includes(panel)).length * 32;
     const panelLabels = tabRoom >= 110 + panelWidths;
     const panelIcons = panelLabels || tabRoom >= 110 + iconWidths;
     const tabWidth = tabRoom - (panelLabels ? panelWidths : panelIcons ? iconWidths : 0);
@@ -280,6 +280,7 @@ export default class Tabs extends View {
         .when(panelIcons && enabled.includes("changes"), el => el.child(panelButton("changes", "Changes", "mods/changes/changes.svg")))
         .when(panelIcons && enabled.includes("images"), el => el.child(panelButton("images", "Images", "mods/my-images/image.svg")))
         .when(panelIcons && enabled.includes("prs"), el => el.child(panelButton("prs", "PRs", "mods/my-prs/pr.svg")))
+        .when(panelIcons && enabled.includes("preview"), el => el.child(panelButton("preview", "Preview", "mods/my-preview/icons/markdown.svg")))
         .when(w?.buttons, el => el.child(h_flex().ml(compact ? 0 : 16).gap(compact ? 4 : 8).flex_none()
           .child(button("minimize", windowIcon("min"), "Minimize", () => run("window.minimize"), !windows, captionSize))
           .child(button("maximize", windowIcon(w.maximized ? "restore" : "max"), w.maximized ? "Restore" : "Maximize", () => run("window.maximize"), !windows, captionSize))
