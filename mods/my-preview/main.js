@@ -134,9 +134,10 @@ export default class Preview extends View {
     if ((this.lightbox = props()?.image ? props() : null)) return;
     this.at = null; this.files = null; this.folder = []; this.doc = null; this.error = null; this.scans = 0;
     this.handle = cx.focus_handle();
+    this.linkSeenAt = 0;
     // Herdr doesn't redraw a mod when an agent's status changes, so look on a
     // timer too. Only in-memory reads here; the terminal is read on a change.
-    this.ticker = cx.timer.every(FOLLOW_MS, (cx) => this.follow(cx));
+    this.ticker = cx.timer.every(FOLLOW_MS, (cx) => { this.follow(cx); this.checkLinkOpen(cx); });
   }
 
   // Follow the focused terminal (clicking into this panel keeps the last one),
@@ -157,6 +158,20 @@ export default class Preview extends View {
         cx.timer.after(SETTLE_MS, (cx) => { if (!this.doc) this.scan(cx, true); });
       }
     }
+  }
+
+  // A link handler (link.js) wrote a path to open: pick it up and show the file.
+  checkLinkOpen(cx) {
+    try {
+      const raw = localStorage.getItem("preview:open");
+      if (!raw) return;
+      const { path, at } = JSON.parse(raw);
+      if (!path || at <= this.linkSeenAt) return;
+      this.linkSeenAt = at;
+      localStorage.removeItem("preview:open");
+      if (!this.at) this.at = target();
+      this.open(path, cx);
+    } catch {}
   }
 
   // Changes when the terminal's agent changes status or starts a turn.

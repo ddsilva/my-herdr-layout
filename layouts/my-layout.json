@@ -468,5 +468,6 @@
     12,
     16
   ],
-  "preview": "mods/sheet-tabs/preview.svg"
+  "preview": "mods/sheet-tabs/preview.svg",
+  "link_handlers": ["my-preview"]
 }

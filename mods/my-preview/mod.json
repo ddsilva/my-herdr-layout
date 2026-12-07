@@ -1,1 +1,6 @@
-{ "place": "none" }
+{
+  "place": "none",
+  "link_handlers": [
+    { "kind": "file", "pattern": "(?i)\\.(md|markdown|mdx|txt|log|csv|tsv|json|jsonl|ya?ml|toml|xml|ini|conf|png|jpe?g|gif|webp|bmp|svg)$" }
+  ]
+}
